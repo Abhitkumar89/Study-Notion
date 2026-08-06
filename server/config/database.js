@@ -1,5 +1,10 @@
 const mongoose = require("mongoose");
+const dns = require("dns");
 require("dotenv").config();
+
+// Fix MongoDB Atlas SRV lookup failures on some Windows/DNS setups
+dns.setServers(["8.8.8.8", "8.8.4.4", "1.1.1.1"]);
+dns.setDefaultResultOrder("ipv4first");
 
 exports.connect = () => {
     mongoose.connect(process.env.MONGODB_URL, {
